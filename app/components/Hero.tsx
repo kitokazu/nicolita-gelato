@@ -55,7 +55,7 @@ export default function Hero() {
           <div
             className="hero-image"
             role="img"
-            aria-label="Just-picked strawberry sorbet at Nicolita"
+            aria-label="A two-flavor cup of Nicolita gelato on the counter"
           />
         </div>
       </div>
