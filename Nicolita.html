@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="ja" data-lang="jp">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nicolita ニコリータ — 横浜・港北のジェラート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ---------- tokens ---------- */
+  :root {
+    --cream: #FAF6EF;
+    --cream-2: #F2EBDD;
+    --ink: #2A2620;
+    --ink-soft: #5C544A;
+    --ink-mute: #8A8174;
+    --green: #2F4A3A;
+    --green-deep: #233628;
+    --terracotta: #C85A3F;
+    --citrus: #D9A646;
+    --rule: #D9D1BF;
+
+    --serif-en: "Cormorant Garamond", "Noto Serif JP", Georgia, serif;
+    --serif-jp: "Noto Serif JP", "Cormorant Garamond", serif;
+    --sans-en: "Inter", "Noto Sans JP", system-ui, sans-serif;
+    --sans-jp: "Noto Sans JP", "Inter", system-ui, sans-serif;
+
+    --maxw: 1240px;
+    --gutter: clamp(20px, 4vw, 56px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--sans-jp);
+    font-weight: 400;
+    line-height: 1.7;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  html[data-lang="en"] body { font-family: var(--sans-en); }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+
+  /* ---------- bilingual visibility ---------- */
+  .jp { display: none; }
+  .en { display: none; }
+  html[data-lang="jp"] .jp { display: revert; }
+  html[data-lang="en"] .en { display: revert; }
+  html[data-lang="jp"] .jp.block,
+  html[data-lang="en"] .en.block { display: block; }
+  html[data-lang="jp"] .jp.inline,
+  html[data-lang="en"] .en.inline { display: inline; }
+
+  /* ---------- type system ---------- */
+  .eyebrow {
+    font-family: var(--sans-en);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--serif-en);
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    margin: 0;
+  }
+  html[data-lang="jp"] h1,
+  html[data-lang="jp"] h2,
+  html[data-lang="jp"] h3,
+  html[data-lang="jp"] h4 { font-family: var(--serif-jp); letter-spacing: 0.02em; line-height: 1.35; }
+
+  .display {
+    font-size: clamp(48px, 8vw, 104px);
+    font-weight: 500;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+  }
+  .h1 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.08; }
+  .h2 { font-size: clamp(26px, 3vw, 38px); line-height: 1.15; }
+  .h3 { font-size: clamp(20px, 2vw, 24px); line-height: 1.25; }
+
+  p { margin: 0 0 1em; text-wrap: pretty; }
+  .lede { font-size: clamp(17px, 1.5vw, 19px); color: var(--ink-soft); }
+  .meta { font-family: var(--sans-en); font-size: 13px; color: var(--ink-mute); letter-spacing: 0.04em; }
+
+  /* ---------- layout ---------- */
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+  section { padding: clamp(72px, 10vw, 140px) 0; }
+  .rule { height: 1px; background: var(--rule); border: 0; margin: 0; }
+
+  /* ---------- nico mark (smile) ---------- */
+  .nico {
+    width: 18px; height: 18px;
+    display: inline-block; vertical-align: -3px;
+    border: 1.4px solid currentColor;
+    border-radius: 50%;
+    position: relative;
+  }
+  .nico::after {
+    content: ""; position: absolute;
+    left: 3px; right: 3px; top: 6.5px;
+    height: 5px;
+    border-bottom: 1.4px solid currentColor;
+    border-radius: 0 0 8px 8px;
+  }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in oklab, var(--cream) 92%, transparent);
+    backdrop-filter: saturate(140%) blur(8px);
+    -webkit-backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease;
+  }
+  .nav.scrolled { border-bottom-color: var(--rule); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    height: 64px;
+  }
+  .wordmark {
+    font-family: var(--serif-en);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--green-deep);
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .wordmark .nico { color: var(--green-deep); }
+  .nav-links {
+    display: flex; gap: clamp(14px, 2.6vw, 32px);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--ink-soft);
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
+    transition: color .15s, border-color .15s;
+  }
+  .nav-links a:hover { color: var(--green); border-bottom-color: var(--green); }
+  .nav-right { display: flex; align-items: center; gap: 18px; }
+
+  .lang {
+    display: inline-flex; align-items: center;
+    font-family: var(--sans-en);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 4px;
+    color: var(--ink-soft);
+  }
+  .lang button {
+    background: transparent; border: 0; cursor: pointer;
+    font: inherit; color: inherit;
+    padding: 4px 10px; border-radius: 999px;
+    letter-spacing: 0.14em;
+  }
+  .lang button[aria-pressed="true"] {
+    background: var(--green); color: var(--cream);
+  }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    position: relative;
+    min-height: min(86vh, 760px);
+    overflow: hidden;
+    padding: 0;
+    color: var(--cream);
+  }
+  .hero-img {
+    position: absolute; inset: 0;
+    background-color: var(--green-deep);
+    background-image: url("https://straightpress.jp/wp-content/uploads/2026/03/nicolita260324-1.jpg");
+    background-size: cover;
+    background-position: center 60%;
+  }
+  .hero-img::after {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, rgba(20,18,14,.35) 0%, rgba(20,18,14,.05) 30%, rgba(20,18,14,.55) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    height: min(86vh, 760px);
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(28px, 6vw, 60px);
+    padding-bottom: clamp(28px, 6vw, 60px);
+  }
+  .hero-top { display: flex; justify-content: flex-start; align-items: flex-start; }
+  .hero-tag {
+    font-family: var(--sans-en);
+    font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+    color: rgba(250,246,239,.85);
+    border-left: 1px solid rgba(250,246,239,.5);
+    padding-left: 14px;
+  }
+  .hero-bottom {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(20px, 4vw, 60px);
+    align-items: end;
+  }
+  .hero-name {
+    font-family: var(--serif-en);
+    font-weight: 500;
+    color: #fff;
+    font-size: clamp(56px, 10vw, 132px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+  }
+  html[data-lang="jp"] .hero-name-jp {
+    font-family: var(--serif-jp);
+    font-weight: 500;
+    font-size: clamp(40px, 7vw, 88px);
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+  }
+  .hero-sub {
+    font-size: clamp(15px, 1.4vw, 18px);
+    color: rgba(250,246,239,.92);
+    max-width: 38ch;
+    line-height: 1.55;
+    margin-top: 4px;
+  }
+  .hero-meta {
+    font-family: var(--sans-en);
+    font-size: 12px;
+    color: rgba(250,246,239,.78);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-top: 18px;
+    display: inline-flex; flex-wrap: wrap; gap: 14px;
+  }
+  .hero-meta span + span::before {
+    content: "·"; margin-right: 14px; color: rgba(250,246,239,.5);
+  }
+  .ig-link {
+    align-self: end;
+    text-decoration: none; color: var(--cream);
+    font-family: var(--sans-en);
+    font-size: 13px; letter-spacing: 0.08em;
+    border-bottom: 1px solid rgba(250,246,239,.5);
+    padding-bottom: 4px;
+    transition: border-color .15s;
+    width: fit-content;
+    justify-self: end;
+  }
+  .ig-link:hover { border-bottom-color: var(--cream); }
+  .ig-link .arr { display: inline-block; transition: transform .2s; margin-left: 4px; }
+  .ig-link:hover .arr { transform: translateX(3px); }
+
+  @media (max-width: 760px) {
+    .hero-bottom { grid-template-columns: 1fr; gap: 28px; }
+    .ig-link { justify-self: start; }
+  }
+
+  /* ---------- story ---------- */
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(28px, 6vw, 88px);
+    align-items: start;
+  }
+  .story-text { padding-top: clamp(0px, 4vw, 40px); max-width: 52ch; }
+  .story-text .h1 { margin-bottom: 28px; }
+  .story-text p { color: var(--ink-soft); font-size: 16.5px; line-height: 1.8; }
+  .story-text p strong { color: var(--ink); font-weight: 500; }
+  .story-sign {
+    margin-top: 28px;
+    font-family: var(--serif-en);
+    font-style: italic;
+    color: var(--green);
+    font-size: 18px;
+  }
+  html[data-lang="jp"] .story-sign { font-family: var(--serif-jp); font-style: normal; }
+
+  .story-media { position: relative; }
+  .story-photo {
+    width: 100%; aspect-ratio: 4/5;
+    background: var(--cream-2) url("https://straightpress.jp/wp-content/uploads/2026/03/nicolita260324-3.jpg") center/cover no-repeat;
+    border-radius: 4px;
+  }
+  .cert-card {
+    position: absolute;
+    left: -22px; bottom: -28px;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 22px 24px;
+    width: min(280px, 78%);
+    border-radius: 4px;
+  }
+  .cert-card .eyebrow { color: var(--terracotta); margin-bottom: 10px; display: block; }
+  .cert-card .item { font-size: 14px; color: var(--ink); line-height: 1.5; }
+  .cert-card .item + .item { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--rule); }
+
+  @media (max-width: 820px) {
+    .story-grid { grid-template-columns: 1fr; }
+    .cert-card { position: relative; left: 0; bottom: 0; margin: 16px auto 0; width: 100%; }
+  }
+
+  /* ---------- section heads ---------- */
+  .sec-head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(20px, 4vw, 60px);
+    align-items: end;
+    margin-bottom: clamp(40px, 6vw, 72px);
+  }
+  .sec-head .num {
+    font-family: var(--serif-en);
+    font-style: italic;
+    color: var(--terracotta);
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .sec-head p { color: var(--ink-soft); max-width: 46ch; }
+  @media (max-width: 720px) { .sec-head { grid-template-columns: 1fr; } }
+
+  /* ---------- flavors ---------- */
+  .flavors-section { background: var(--cream); }
+  .flavors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 3vw, 36px);
+  }
+  .flavor { display: flex; flex-direction: column; }
+  .flavor-photo {
+    aspect-ratio: 4/5;
+    background: var(--cream-2);
+    background-size: cover; background-position: center;
+    border-radius: 4px;
+  }
+  .flavor-photo.f1 { background-image: url("https://straightpress.jp/wp-content/uploads/2026/03/nicolita260324-3.jpg"); }
+  .flavor-photo.f2 { background-image: url("https://straightpress.jp/wp-content/uploads/2026/03/nicolita260324-4.jpg"); }
+  .flavor-photo.f3 { background-image: url("https://straightpress.jp/wp-content/uploads/2026/03/nicolita260324-5.jpg"); }
+  .flavor-photo.f4 { background-image: url("https://straightpress.jp/wp-content/uploads/2026/03/nicolita260324-7.jpg"); }
+  .flavor-photo.f5 { background-image: url("https://straightpress.jp/wp-content/uploads/2026/03/nicolita260324-8.jpg"); }
+  .flavor-photo.f6 { background-image: url("https://straightpress.jp/wp-content/uploads/2026/03/nicolita260324-9.jpg"); }
+
+  /* ----- carousel ----- */
+  .carousel { position: relative; }
+  .carousel-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - clamp(20px, 3vw, 36px) * 2) / 3);
+    gap: clamp(20px, 3vw, 36px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 8px;
+  }
+  .carousel-track::-webkit-scrollbar { display: none; }
+  .carousel-track > .flavor {
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .carousel-controls {
+    margin-top: clamp(28px, 4vw, 40px);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px;
+  }
+  .carousel-dots {
+    display: flex; gap: 8px;
+    align-items: center;
+  }
+  .carousel-dots button {
+    width: 28px; height: 2px; border: 0; padding: 0;
+    background: var(--rule); cursor: pointer;
+    transition: background .2s, width .2s;
+  }
+  .carousel-dots button[aria-current="true"] {
+    background: var(--green); width: 44px;
+  }
+  .carousel-arrows { display: flex; gap: 8px; }
+  .carousel-arrows button {
+    width: 44px; height: 44px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--green-deep);
+    font-family: var(--serif-en);
+    font-size: 18px;
+    transition: background .15s, border-color .15s, color .15s;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .carousel-arrows button:hover { background: var(--green); color: var(--cream); border-color: var(--green); }
+  .carousel-arrows button:disabled { opacity: 0.35; cursor: not-allowed; }
+  .carousel-arrows button:disabled:hover { background: transparent; color: var(--green-deep); border-color: var(--rule); }
+  .carousel-count {
+    font-family: var(--serif-en); font-style: italic;
+    color: var(--ink-mute); font-size: 14px;
+  }
+  html[data-lang="jp"] .carousel-count { font-family: var(--serif-jp); font-style: normal; }
+
+  @media (max-width: 880px) {
+    .carousel-track { grid-auto-columns: calc((100% - clamp(20px, 3vw, 36px)) / 2); }
+  }
+  @media (max-width: 560px) {
+    .carousel-track { grid-auto-columns: 86%; }
+  }
+  .flavor-meta {
+    margin-top: 18px;
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px;
+  }
+  .flavor-no { font-family: var(--serif-en); font-style: italic; color: var(--terracotta); font-size: 13px; }
+  .flavor-cat { font-family: var(--sans-en); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); }
+  .flavor h3 { margin-top: 8px; font-size: clamp(22px, 2vw, 28px); color: var(--green-deep); }
+  .flavor p { margin-top: 10px; color: var(--ink-soft); font-size: 15px; line-height: 1.65; }
+  .flavor .farm {
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans-en);
+    font-size: 12px; letter-spacing: 0.06em;
+    color: var(--ink-mute);
+  }
+  html[data-lang="jp"] .flavor .farm { font-family: var(--sans-jp); letter-spacing: 0.04em; }
+  .flavor .farm strong { color: var(--ink); font-weight: 500; }
+
+  .flavors-note {
+    margin-top: clamp(36px, 5vw, 56px);
+    display: flex; justify-content: space-between; gap: 20px;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-soft);
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .flavors-note a {
+    color: var(--green); text-decoration: none;
+    border-bottom: 1px solid var(--green);
+    padding-bottom: 2px;
+  }
+
+  @media (max-width: 880px) { .flavors { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .flavors { grid-template-columns: 1fr; } }
+  /* carousel overrides flavor sizing on its own track */
+  .carousel-track .flavor { width: 100%; }
+
+  /* ---------- archive ---------- */
+  .archive { background: var(--green-deep); color: var(--cream); padding: clamp(80px, 11vw, 160px) 0; }
+  .archive .num, .archive .eyebrow { color: rgba(250,246,239,.65); }
+  .archive .h1 { color: var(--cream); }
+  .archive-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(28px, 5vw, 80px);
+    align-items: start;
+  }
+  .archive-grid p { color: rgba(250,246,239,.78); }
+  .archive-stat {
+    margin-top: 28px;
+    display: flex; align-items: baseline; gap: 18px;
+  }
+  .archive-stat .big {
+    font-family: var(--serif-en);
+    font-size: clamp(72px, 9vw, 132px);
+    font-weight: 500;
+    color: var(--terracotta);
+    line-height: 1;
+  }
+  .archive-stat .lab { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250,246,239,.7); max-width: 18ch; }
+
+  .tag-cloud {
+    display: flex; flex-wrap: wrap; gap: 8px 6px;
+    margin-top: 8px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid rgba(250,246,239,.22);
+    border-radius: 999px;
+    font-size: 13px;
+    color: rgba(250,246,239,.92);
+    line-height: 1.2;
+    transition: background .15s, border-color .15s;
+  }
+  .tag.season { color: var(--cream); border-color: rgba(250,246,239,.35); }
+  .tag.savory { color: var(--citrus); border-color: rgba(217,166,70,.45); }
+  .tag.signature { color: var(--terracotta); border-color: rgba(200,90,63,.55); }
+  .tag:hover { background: rgba(250,246,239,.08); }
+
+  .archive-foot {
+    margin-top: clamp(32px, 4vw, 48px);
+    padding-top: 20px;
+    border-top: 1px solid rgba(250,246,239,.2);
+    color: rgba(250,246,239,.6);
+    font-family: var(--sans-en);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+
+  @media (max-width: 820px) { .archive-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- dog aside ---------- */
+  .dog {
+    padding: clamp(60px, 8vw, 120px) 0;
+  }
+  .dog-inner {
+    display: grid;
+    grid-template-columns: 0.95fr 1fr;
+    gap: clamp(24px, 5vw, 64px);
+    align-items: center;
+  }
+  .dog-photo {
+    aspect-ratio: 5/4;
+    background: var(--cream-2) url("https://straightpress.jp/wp-content/uploads/2026/03/nicolita260324-6.jpg") center/cover no-repeat;
+    border-radius: 4px;
+  }
+  .dog-text { max-width: 44ch; }
+  .dog-text .eyebrow { color: var(--terracotta); }
+  .dog-text h2 { margin: 14px 0 18px; }
+  .dog-text p { color: var(--ink-soft); }
+  @media (max-width: 760px) { .dog-inner { grid-template-columns: 1fr; } }
+
+  /* ---------- visit ---------- */
+  .visit { background: var(--cream-2); }
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: start;
+  }
+  .info-card {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: clamp(28px, 4vw, 44px);
+    border-radius: 4px;
+  }
+  .info-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .info-row:first-of-type { border-top: 0; padding-top: 0; }
+  .info-row .label {
+    font-family: var(--sans-en);
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .info-row .val { color: var(--ink); font-size: 15.5px; line-height: 1.6; }
+  .info-row .val strong { font-weight: 500; }
+  .info-row .val .sub { display: block; color: var(--ink-mute); font-size: 13px; margin-top: 4px; }
+  .info-row .val a { color: var(--green); text-decoration: none; border-bottom: 1px solid var(--green); padding-bottom: 1px; }
+  address { font-style: normal; }
+
+  .map {
+    aspect-ratio: 4/5;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 18px, rgba(47,74,58,.05) 18px 19px),
+      var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .map .roads {
+    position: absolute; inset: 0;
+  }
+  .map .road {
+    position: absolute; background: rgba(47,74,58,.12);
+  }
+  .map .r1 { left: 0; right: 0; top: 38%; height: 6px; transform: rotate(-2deg); }
+  .map .r2 { left: 28%; top: 0; bottom: 0; width: 5px; }
+  .map .r3 { left: 0; right: 30%; top: 72%; height: 4px; transform: rotate(1.5deg); }
+  .map .pin {
+    position: absolute; left: 38%; top: 44%;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--terracotta);
+    box-shadow: 0 0 0 6px rgba(200,90,63,.18), 0 0 0 14px rgba(200,90,63,.08);
+  }
+  .map .pin-label {
+    position: absolute; left: calc(38% + 26px); top: calc(44% - 6px);
+    font-family: var(--serif-en); font-style: italic;
+    font-size: 14px; color: var(--green-deep);
+  }
+  html[data-lang="jp"] .map .pin-label { font-family: var(--serif-jp); font-style: normal; }
+  .map .station {
+    position: absolute; left: 12%; top: 18%;
+    width: 10px; height: 10px; background: var(--green); transform: rotate(45deg);
+  }
+  .map .station-label {
+    position: absolute; left: calc(12% + 18px); top: calc(18% - 4px);
+    font-family: var(--sans-en); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .map .legend {
+    position: absolute; left: 18px; bottom: 18px; right: 18px;
+    font-family: var(--sans-en); font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--ink-mute);
+    display: flex; justify-content: space-between;
+  }
+
+  .directions {
+    margin-top: 22px;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    padding: 22px 24px;
+    border-radius: 4px;
+  }
+  .directions .eyebrow { color: var(--green); }
+  .directions ol {
+    margin: 14px 0 0; padding: 0; list-style: none;
+    counter-reset: step;
+  }
+  .directions li {
+    counter-increment: step;
+    padding-left: 32px; position: relative;
+    font-size: 14.5px; line-height: 1.6; color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .directions li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0;
+    font-family: var(--serif-en); font-style: italic;
+    color: var(--terracotta); font-size: 14px;
+    width: 22px; text-align: center;
+  }
+
+  @media (max-width: 880px) { .visit-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- press / partnerships ---------- */
+  .press-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+  }
+  .press-col h3 {
+    font-family: var(--serif-en); font-size: 24px;
+    color: var(--green-deep);
+    margin-bottom: 14px;
+  }
+  html[data-lang="jp"] .press-col h3 { font-family: var(--serif-jp); }
+  .press-col p { color: var(--ink-soft); font-size: 15px; line-height: 1.65; }
+  .press-col a {
+    display: inline-block; margin-top: 14px;
+    color: var(--green); text-decoration: none;
+    border-bottom: 1px solid var(--green);
+    padding-bottom: 2px;
+    font-size: 14px;
+  }
+  .press-cta {
+    margin-top: clamp(36px, 5vw, 60px);
+    padding-top: 28px; border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+  }
+  .press-cta .eyebrow { color: var(--terracotta); }
+  .press-cta a {
+    font-family: var(--serif-en);
+    font-size: clamp(22px, 2.4vw, 30px);
+    color: var(--green-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--green-deep);
+    padding-bottom: 2px;
+  }
+  html[data-lang="jp"] .press-cta a { font-family: var(--serif-jp); }
+  @media (max-width: 760px) { .press-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- footer ---------- */
+  footer {
+    background: var(--green-deep); color: var(--cream);
+    padding: clamp(64px, 8vw, 96px) 0 36px;
+  }
+  .foot-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: clamp(24px, 4vw, 48px);
+    align-items: start;
+  }
+  .foot-mark {
+    font-family: var(--serif-en);
+    font-size: 38px; line-height: 1;
+    color: var(--cream);
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .foot-mark .nico { color: var(--cream); width: 22px; height: 22px; }
+  .foot-tag {
+    margin-top: 16px;
+    color: rgba(250,246,239,.7);
+    max-width: 32ch;
+    font-size: 14px;
+  }
+  .foot-col h4 {
+    font-family: var(--sans-en);
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgba(250,246,239,.6);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .foot-col p, .foot-col a {
+    color: rgba(250,246,239,.92);
+    font-size: 14px; line-height: 1.7;
+    text-decoration: none;
+  }
+  .foot-col a { border-bottom: 1px solid rgba(250,246,239,.25); padding-bottom: 1px; }
+  .foot-col a:hover { border-bottom-color: var(--cream); }
+  .foot-bottom {
+    margin-top: clamp(40px, 5vw, 64px);
+    padding-top: 24px;
+    border-top: 1px solid rgba(250,246,239,.18);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    font-family: var(--sans-en);
+    font-size: 12px; letter-spacing: 0.1em;
+    color: rgba(250,246,239,.55);
+    text-transform: uppercase;
+  }
+  .foot-bottom .lang { background: rgba(250,246,239,.06); border-color: rgba(250,246,239,.18); color: rgba(250,246,239,.7); }
+  .foot-bottom .lang button[aria-pressed="true"] { background: var(--cream); color: var(--green-deep); }
+
+  @media (max-width: 760px) { .foot-top { grid-template-columns: 1fr; } }
+
+  /* ---------- selection / focus ---------- */
+  ::selection { background: var(--terracotta); color: var(--cream); }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--terracotta); outline-offset: 3px; border-radius: 2px;
+  }
+
+  /* ---------- small responsive nudges ---------- */
+  @media (max-width: 480px) {
+    .hero-bottom { grid-template-columns: 1fr; }
+    .info-row { grid-template-columns: 90px 1fr; }
+    .archive-stat { flex-direction: column; align-items: flex-start; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="wordmark">
+      <span class="nico" aria-hidden="true"></span>
+      Nicolita
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#story"><span class="jp">物語</span><span class="en">Story</span></a>
+      <a href="#flavors"><span class="jp">今週のフレーバー</span><span class="en">Flavors</span></a>
+      <a href="#visit"><span class="jp">訪れる</span><span class="en">Visit</span></a>
+      <a href="#press"><span class="jp">プレス</span><span class="en">Press</span></a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="jp" aria-pressed="true">JP</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-img" role="img" aria-label="Nicolita exterior, black wood deck"></div>
+  <div class="wrap hero-content">
+    <div class="hero-top">
+      <div class="hero-tag">
+        <span class="jp">横浜・港北 — Est. 2025</span>
+        <span class="en">Yokohama · Kōhoku — Est. 2025</span>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div>
+        <div class="hero-name jp hero-name-jp">ニコリータ</div>
+        <div class="hero-name en">Nicolita.</div>
+        <p class="hero-sub">
+          <span class="jp">横浜・港北の畑から、その週だけの一皿。地産地消と規格外野菜から生まれる、毎週入れ替わるジェラート。</span>
+          <span class="en">Yokohama farm-to-cone gelato, one week at a time. A rotating menu built from neighborhood farms and the produce that doesn't make it to the shelf.</span>
+        </p>
+        <div class="hero-meta">
+          <span class="jp">金・土・日</span><span class="en">Fri – Sun</span>
+          <span>12:00 – 17:00</span>
+          <span class="jp">センター北駅 徒歩6分</span><span class="en">6 min from Center-Kita stn.</span>
+        </div>
+      </div>
+      <a href="https://www.instagram.com/nicolita_gelato/" class="ig-link" target="_blank" rel="noopener">
+        <span class="jp">今日のインスタグラム</span><span class="en">Today on Instagram</span>
+        <span class="arr">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FLAVORS ===================== -->
+<section id="flavors" class="flavors-section">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <div class="num">01 — <span class="jp">今週</span><span class="en">This week</span></div>
+        <h2 class="h1">
+          <span class="jp">今週のフレーバー</span>
+          <span class="en">On the menu this week</span>
+        </h2>
+      </div>
+      <p>
+        <span class="jp">毎週ぜんぶ入れ替わります。畑の都合と相談しながら、その週いちばん良いものを三種ほど。</span>
+        <span class="en">The menu rotates completely each week. We work with what the farms have, and serve a handful of flavors at their peak.</span>
+      </p>
+    </header>
+
+    <div class="carousel" data-carousel>
+      <div class="carousel-track" data-track tabindex="0" aria-label="Flavors carousel">
+        <article class="flavor">
+          <div class="flavor-photo f1" role="img" aria-label="Strawberry sorbet"></div>
+          <div class="flavor-meta">
+            <span class="flavor-no">No. 01</span>
+            <span class="flavor-cat"><span class="jp">フルーツ</span><span class="en">Fruit / Sorbet</span></span>
+          </div>
+          <h3>
+            <span class="jp">採れたていちご</span>
+            <span class="en">Just-picked strawberry</span>
+          </h3>
+          <p>
+            <span class="jp">仲町台の農園の完熟苺をそのままソルベに。砂糖と苺だけ、余計なものは何も。</span>
+            <span class="en">Fully-ripe strawberries from a farm in Nakamachidai, turned straight into sorbet. Sugar and fruit, nothing else.</span>
+          </p>
+          <div class="farm">
+            <span class="jp"><strong>農家</strong>　仲町台 / 苺農園</span>
+            <span class="en"><strong>Farm</strong> &nbsp; Nakamachidai · strawberry grower</span>
+          </div>
+        </article>
+
+        <article class="flavor">
+          <div class="flavor-photo f2" role="img" aria-label="Shōnan Gold rare cheese"></div>
+          <div class="flavor-meta">
+            <span class="flavor-no">No. 02</span>
+            <span class="flavor-cat"><span class="jp">柑橘 × チーズ</span><span class="en">Citrus × Cheese</span></span>
+          </div>
+          <h3>
+            <span class="jp">湘南ゴールドの和仕立てレアチーズ</span>
+            <span class="en">Shōnan Gold rare-cheese</span>
+          </h3>
+          <p>
+            <span class="jp">店舗のすぐそばの果樹園で採れた湘南ゴールドを、和の出汁感のあるレアチーズと合わせて。</span>
+            <span class="en">Shōnan Gold citrus from the orchard around the corner, paired with a Japanese-leaning rare-cheese base.</span>
+          </p>
+          <div class="farm">
+            <span class="jp"><strong>農家</strong>　近所の柑橘農園</span>
+            <span class="en"><strong>Farm</strong> &nbsp; Local citrus orchard, walking distance</span>
+          </div>
+        </article>
+
+        <article class="flavor">
+          <div class="flavor-photo f3" role="img" aria-label="Komatsuna and cheese, savory"></div>
+          <div class="flavor-meta">
+            <span class="flavor-no">No. 03</span>
+            <span class="flavor-cat"><span class="jp">食事系</span><span class="en">Savory · Shokuji-kei</span></span>
+          </div>
+          <h3>
+            <span class="jp">コマチー</span>
+            <span class="en">Komachī — komatsuna &amp; cheese</span>
+          </h3>
+          <p>
+            <span class="jp">小松菜とチーズ。胡椒や七味を振って、ひと皿のなかで味の変化を楽しんでください。</span>
+            <span class="en">Komatsuna greens and cheese. Try a sprinkle of black pepper or shichimi mid-cup — the flavor shifts as you go.</span>
+          </p>
+          <div class="farm">
+            <span class="jp"><strong>農家</strong>　都筑区 / 葉物農家</span>
+            <span class="en"><strong>Farm</strong> &nbsp; Tsuzuki ward · leafy-greens grower</span>
+          </div>
+        </article>
+
+        <article class="flavor">
+          <div class="flavor-photo f4" role="img" aria-label="Winter corn gelato"></div>
+          <div class="flavor-meta">
+            <span class="flavor-no">No. 04</span>
+            <span class="flavor-cat"><span class="jp">季節限定</span><span class="en">Seasonal</span></span>
+          </div>
+          <h3>
+            <span class="jp">秋冬のとうもろこし</span>
+            <span class="en">Late-season sweet corn</span>
+          </h3>
+          <p>
+            <span class="jp">糖度の上がった秋冬のとうもろこしを、ミルクベースに。香ばしく焼いた粒をひと匙のせて。</span>
+            <span class="en">Cold-weather corn at its sweetest, folded into a milk base. Finished with a spoonful of charred kernels.</span>
+          </p>
+          <div class="farm">
+            <span class="jp"><strong>農家</strong>　都筑区 / とうもろこし農家</span>
+            <span class="en"><strong>Farm</strong> &nbsp; Tsuzuki ward · corn grower</span>
+          </div>
+        </article>
+
+        <article class="flavor">
+          <div class="flavor-photo f5" role="img" aria-label="Satoimo and miso caramel"></div>
+          <div class="flavor-meta">
+            <span class="flavor-no">No. 05</span>
+            <span class="flavor-cat"><span class="jp">根菜 × 味噌</span><span class="en">Root × Miso</span></span>
+          </div>
+          <h3>
+            <span class="jp">里芋・味噌キャラメル</span>
+            <span class="en">Satoimo &amp; miso caramel</span>
+          </h3>
+          <p>
+            <span class="jp">蒸かした里芋のなめらかさと、味噌キャラメルの塩気。和の食卓のような一杯。</span>
+            <span class="en">Steamed satoimo, smooth and earthy, swirled with a salty miso caramel. A whole Japanese meal in one cup.</span>
+          </p>
+          <div class="farm">
+            <span class="jp"><strong>農家</strong>　港北ニュータウン / 根菜農家</span>
+            <span class="en"><strong>Farm</strong> &nbsp; Kōhoku New Town · root-vegetable grower</span>
+          </div>
+        </article>
+
+        <article class="flavor">
+          <div class="flavor-photo f6" role="img" aria-label="Acacia honey milk"></div>
+          <div class="flavor-meta">
+            <span class="flavor-no">No. 06</span>
+            <span class="flavor-cat"><span class="jp">定番</span><span class="en">House staple</span></span>
+          </div>
+          <h3>
+            <span class="jp">アカシアハニーミルク</span>
+            <span class="en">Acacia honey milk</span>
+          </h3>
+          <p>
+            <span class="jp">国産アカシア蜂蜜と、毎朝届く牛乳だけで仕立てる、店のいちばん静かな定番。</span>
+            <span class="en">Domestic acacia honey and milk delivered each morning — the quietest, most constant flavor on the menu.</span>
+          </p>
+          <div class="farm">
+            <span class="jp"><strong>素材</strong>　国産アカシア蜂蜜 / 神奈川の牛乳</span>
+            <span class="en"><strong>Sourced</strong> &nbsp; Japanese acacia honey · Kanagawa milk</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="carousel-controls">
+        <div class="carousel-dots" role="tablist" aria-label="Flavor pages"></div>
+        <div class="carousel-count">
+          <span data-current>01</span> <span style="opacity:.5;">/</span> <span data-total>06</span>
+        </div>
+        <div class="carousel-arrows">
+          <button type="button" data-prev aria-label="Previous flavors">←</button>
+          <button type="button" data-next aria-label="Next flavors">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="flavors-note">
+      <div>
+        <span class="jp">毎週入れ替わります。最新は Instagram で。</span>
+        <span class="en">Flavors rotate weekly — Instagram has what's on now.</span>
+      </div>
+      <a href="https://www.instagram.com/nicolita_gelato/" target="_blank" rel="noopener">@nicolita_gelato →</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule" />
+
+<!-- ===================== STORY ===================== -->
+<section id="story">
+  <div class="wrap">
+    <div class="story-grid">
+      <div class="story-text">
+        <div class="eyebrow"><span class="jp">物語 — 02</span><span class="en">The Story — 02</span></div>
+        <h2 class="h1" style="margin-top:14px;">
+          <span class="jp">平日はIT、<br>週末はジェラート。</span>
+          <span class="en">Weekdays in IT.<br>Weekends, gelato.</span>
+        </h2>
+
+        <div class="jp block">
+          <p>港北ニュータウンで子どもを育て、長く暮らしてきました。平日は今もIT の仕事。金・土・日の三日間だけ、この小さな店を開けています。</p>
+          <p>はじめて一年。<strong>およそ150種類のフレーバー</strong>を作ってきました。仲町台や中川の畑でその週に採れたもの、ご縁のある農家さんから届いた<strong>規格外の野菜や果物</strong>を、捨てずに、仕立て直す。だから二度と同じ週はありません。</p>
+          <p>派手なことはしていません。畑と季節と、近所の方々のあいだに、ちょうどよく座っていられたら。それで充分だと思っています。</p>
+          <p class="story-sign">— 店主</p>
+        </div>
+
+        <div class="en block">
+          <p>I raised my family here in Kōhoku New Town, and I still live around the corner. My weekday work is in IT. The shop opens three days a week — Friday, Saturday, Sunday — and that's it.</p>
+          <p>In our first year we made <strong>about 150 different flavors</strong>. The menu follows what's actually in the fields that week in Nakamachidai and Nakagawa, and a fair amount of <strong>off-spec produce</strong> from farmers nearby — fruit and vegetables that wouldn't otherwise reach the shelf. That's why no two weeks are the same.</p>
+          <p>It isn't a grand project. It's a small shop trying to sit comfortably between the farms, the seasons, and the neighborhood. That's enough.</p>
+          <p class="story-sign">— The owner</p>
+        </div>
+      </div>
+
+      <div class="story-media">
+        <div class="story-photo" role="img" aria-label="Fresh-fruit gelato — strawberry sorbet"></div>
+        <aside class="cert-card" aria-label="Certifications">
+          <span class="eyebrow"><span class="jp">認定</span><span class="en">Recognized as</span></span>
+          <div class="item">
+            <span class="jp"><strong>横浜市はまふぅどコンシェルジュ</strong>　— 地元食材の伝え手</span>
+            <span class="en"><strong>Yokohama Hamafūdo Concierge</strong> — certified local-food advocate</span>
+          </div>
+          <div class="item">
+            <span class="jp"><strong>横浜地産地消サポート店</strong>　— 市公認の地産地消店</span>
+            <span class="en"><strong>Yokohama Chisan-Chishō Support Shop</strong> — city-recognized locally-sourced shop</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ARCHIVE ===================== -->
+<section class="archive" id="archive">
+  <div class="wrap">
+    <div class="archive-grid">
+      <div>
+        <div class="num">03 — <span class="jp">記録</span><span class="en">An archive</span></div>
+        <h2 class="h1" style="margin-top:14px;">
+          <span class="jp">一年で、<br>およそ150。</span>
+          <span class="en">About 150 flavors.<br>One year in.</span>
+        </h2>
+        <p style="margin-top:22px;">
+          <span class="jp">2025年3月の開店から、3月28日で丸一年。これまでに作ってきたフレーバーは、ほぼぜんぶ違うもの。あの週の畑の記録として、すこしずつ書きとめています。</span>
+          <span class="en">From the day we opened in March 2025 to our first anniversary on March 28, 2026, almost no flavor has appeared twice. Each entry below is a small record of one week in the fields.</span>
+        </p>
+        <div class="archive-stat">
+          <span class="big">150<span style="font-size:0.5em;color:rgba(250,246,239,.5);">+</span></span>
+          <span class="lab"><span class="jp">一年目に作ったフレーバー</span><span class="en">flavors served in our first year</span></span>
+        </div>
+      </div>
+
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px;"><span class="jp">これまでのフレーバー（一部）</span><span class="en">A partial archive</span></div>
+        <div class="tag-cloud" aria-label="Past flavors">
+          <span class="tag signature jp">小松菜</span><span class="tag signature en">Komatsuna greens</span>
+          <span class="tag jp">湘南ゴールド</span><span class="tag en">Shōnan Gold citrus</span>
+          <span class="tag jp">採れたて苺</span><span class="tag en">Just-picked strawberry</span>
+          <span class="tag season jp">とうもろこし（秋冬）</span><span class="tag season en">Winter corn</span>
+          <span class="tag savory jp">里芋・味噌キャラメル</span><span class="tag savory en">Satoimo &amp; miso caramel</span>
+          <span class="tag jp">青豆 + プレミアムハニーミルク</span><span class="tag en">Green pea &amp; honey milk</span>
+          <span class="tag jp">焼きバナナショコラ</span><span class="tag en">Roasted banana chocolat</span>
+          <span class="tag signature jp">塩キャラメル</span><span class="tag signature en">Salted caramel</span>
+          <span class="tag savory jp">ビーツフロマージュ</span><span class="tag savory en">Beet fromage</span>
+          <span class="tag season jp">デコポン</span><span class="tag season en">Dekopon</span>
+          <span class="tag jp">アカシアハニーミルク</span><span class="tag en">Acacia honey milk</span>
+          <span class="tag jp">黒ごま</span><span class="tag en">Black sesame</span>
+          <span class="tag jp">ほうじ茶</span><span class="tag en">Hōjicha</span>
+          <span class="tag jp">ティラミス</span><span class="tag en">Tiramisù</span>
+          <span class="tag jp">モンブラン</span><span class="tag en">Mont-Blanc</span>
+        </div>
+        <div class="archive-foot">
+          <span><span class="jp">記録は順次公開予定</span><span class="en">Full archive coming soon</span></span>
+          <span><span class="jp">3月28日 — 一周年</span><span class="en">28 March — Anniversary</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DOG ASIDE ===================== -->
+<aside class="dog" aria-label="Dog-friendly note">
+  <div class="wrap dog-inner">
+    <div class="dog-photo" role="img" aria-label="Inside the shop, dog-friendly"></div>
+    <div class="dog-text">
+      <span class="eyebrow"><span class="jp">わんちゃんと</span><span class="en">Dogs welcome</span></span>
+      <h2 class="h2">
+        <span class="jp">抱っこ、もしくはカートで。<br>おひとり様、一頭まで。</span>
+        <span class="en">In your arms, or in a stroller. One per person.</span>
+      </h2>
+      <p>
+        <span class="jp">店内は5席の小さな空間です。夏には犬用のフレーバーもご用意します。</span>
+        <span class="en">It's a small room — five seats. In summer we make a few flavors just for the dogs.</span>
+      </p>
+    </div>
+  </div>
+</aside>
+
+<!-- ===================== VISIT ===================== -->
+<section class="visit" id="visit">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <div class="num">04 — <span class="jp">場所と時間</span><span class="en">Visit</span></div>
+        <h2 class="h1">
+          <span class="jp">中川の、黒いウッドデッキの店。</span>
+          <span class="en">The shop with the black wood deck.</span>
+        </h2>
+      </div>
+      <p>
+        <span class="jp">センター北駅から、ゆっくり歩いて6分ほど。お車でお越しの方は、店舗前に2台分の駐車スペースがあります。</span>
+        <span class="en">Six minutes' walk from Center-Kita station, or two parking spots out front if you're driving.</span>
+      </p>
+    </header>
+
+    <div class="visit-grid">
+      <div class="info-card">
+        <address>
+          <div class="info-row">
+            <div class="label"><span class="jp">住所</span><span class="en">Address</span></div>
+            <div class="val">
+              <span class="jp">〒224-0001<br>神奈川県横浜市都筑区中川 7-2-3 102</span>
+              <span class="en">7-2-3-102 Nakagawa, Tsuzuki-ku, Yokohama,<br>Kanagawa 224-0001, Japan</span>
+              <span class="sub"><span class="jp">横浜市営地下鉄ブルーライン センター北駅より徒歩6分</span><span class="en">6 min walk from Center-Kita stn. (Yokohama Subway Blue Line)</span></span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="label"><span class="jp">営業</span><span class="en">Hours</span></div>
+            <div class="val">
+              <span class="jp"><strong>金・土・日　12:00 – 17:00</strong><br>月〜木は定休日</span>
+              <span class="en"><strong>Fri · Sat · Sun &nbsp; 12:00 – 17:00</strong><br>Closed Monday through Thursday</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="label"><span class="jp">電話</span><span class="en">Phone</span></div>
+            <div class="val"><a href="tel:+81455117359">045-511-7359</a></div>
+          </div>
+          <div class="info-row">
+            <div class="label"><span class="jp">駐車場</span><span class="en">Parking</span></div>
+            <div class="val"><span class="jp">店舗前 2台分</span><span class="en">Two spots, in front of the shop</span></div>
+          </div>
+          <div class="info-row">
+            <div class="label"><span class="jp">支払い</span><span class="en">Payment</span></div>
+            <div class="val">
+              <span class="jp">現金 / 各種カード / 電子マネー / QR決済</span>
+              <span class="en">Cash, credit cards, IC / electronic money, QR pay</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="label"><span class="jp">バリアフリー</span><span class="en">Access</span></div>
+            <div class="val">
+              <span class="jp">ベビーカーでご来店いただけます。店内 5席。</span>
+              <span class="en">Stroller-friendly. Five seats inside.</span>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="label">Instagram</div>
+            <div class="val"><a href="https://www.instagram.com/nicolita_gelato/" target="_blank" rel="noopener">@nicolita_gelato</a></div>
+          </div>
+        </address>
+      </div>
+
+      <div>
+        <figure class="map" role="img" aria-label="Map: Nicolita relative to Center-Kita station">
+          <div class="roads">
+            <div class="road r1"></div>
+            <div class="road r2"></div>
+            <div class="road r3"></div>
+          </div>
+          <div class="station" aria-hidden="true"></div>
+          <div class="station-label"><span class="jp">センター北駅</span><span class="en">Center-Kita Stn.</span></div>
+          <div class="pin" aria-hidden="true"></div>
+          <div class="pin-label"><span class="jp">ニコリータ</span><span class="en">Nicolita</span></div>
+          <figcaption class="legend">
+            <span><span class="jp">徒歩 約6分</span><span class="en">≈ 6 min walk</span></span>
+            <span>N ↑</span>
+          </figcaption>
+        </figure>
+
+        <div class="directions">
+          <span class="eyebrow"><span class="jp">道順</span><span class="en">Walking from the station</span></span>
+          <ol>
+            <li><span class="jp">センター北駅を出て、港北みなも（旧 BOSCH 跡地）方面へ。</span><span class="en">Leave Center-Kita station and head toward Kōhoku Minamo (the former BOSCH headquarters site).</span></li>
+            <li><span class="jp">大塚交差点を通り過ぎ、まっすぐ中川方面へ進みます。</span><span class="en">Pass the Ōtsuka intersection and continue straight toward Nakagawa.</span></li>
+            <li><span class="jp">BYDショールームと中川不動産のあいだの道を入ってください。</span><span class="en">Turn down the small street between the BYD showroom and Nakagawa Real Estate.</span></li>
+            <li><span class="jp">右手の黒いウッドデッキが目印です。</span><span class="en">The black wood deck on your right — that's us.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRESS ===================== -->
+<section id="press">
+  <div class="wrap">
+    <header class="sec-head">
+      <div>
+        <div class="num">05 — <span class="jp">プレス & 取り組み</span><span class="en">Press &amp; partnerships</span></div>
+        <h2 class="h1">
+          <span class="jp">畑とつくる、もうすこし。</span>
+          <span class="en">A little more, with the farms.</span>
+        </h2>
+      </div>
+      <p>
+        <span class="jp">取材、卸・出店、そして規格外野菜の行き先をお探しの農家さん。お気軽にご連絡ください。</span>
+        <span class="en">For press, wholesale and events, and for farmers looking for a home for off-spec produce — please get in touch.</span>
+      </p>
+    </header>
+
+    <div class="press-grid">
+      <div class="press-col">
+        <h3><span class="jp">プレス</span><span class="en">Press</span></h3>
+        <p>
+          <span class="jp">最新の取材記事は STRAIGHT PRESS にて。プレスキット（高解像度写真・店主プロフィール・概要）はご請求いただけます。</span>
+          <span class="en">Most recent feature: STRAIGHT PRESS. Press kit — high-resolution photography, owner bio, fact sheet — available on request.</span>
+        </p>
+        <a href="https://straightpress.jp/" target="_blank" rel="noopener"><span class="jp">STRAIGHT PRESS の記事を読む →</span><span class="en">Read on STRAIGHT PRESS →</span></a>
+      </div>
+      <div class="press-col">
+        <h3><span class="jp">卸・出店</span><span class="en">Wholesale &amp; events</span></h3>
+        <p>
+          <span class="jp">カフェ・ホテル・イベントへの卸や出店のご相談を承っています。容量・本数はご相談に応じて。</span>
+          <span class="en">Cafés, hotels, and events: we can talk about wholesale and pop-ups. Volume and format flexible.</span>
+        </p>
+        <a href="#contact"><span class="jp">問い合わせる →</span><span class="en">Get in touch →</span></a>
+      </div>
+      <div class="press-col">
+        <h3><span class="jp">農家のみなさまへ</span><span class="en">For farms</span></h3>
+        <p>
+          <span class="jp">規格外野菜・果物の引き取り先をお探しの農家さん、ぜひご連絡ください。横浜・神奈川県内優先で伺います。</span>
+          <span class="en">If you have off-spec produce that's looking for a home, we'd love to hear from you. Yokohama and Kanagawa first, but write either way.</span>
+        </p>
+        <a href="#contact"><span class="jp">畑からのご連絡 →</span><span class="en">From the farm →</span></a>
+      </div>
+    </div>
+
+    <div class="press-cta" id="contact">
+      <span class="eyebrow"><span class="jp">直接のご連絡</span><span class="en">Direct contact</span></span>
+      <a href="/cdn-cgi/l/email-protection#49212c2525260927202a2625203d28672339"><span class="__cf_email__" data-cfemail="9df5f8f1f1f2ddf3f4fef2f1f4e9fcb3f7ed">[email&#160;protected]</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-mark">
+          <span class="nico" aria-hidden="true"></span>
+          Nicolita
+        </div>
+        <p class="foot-tag">
+          <span class="jp">横浜・港北の畑から、その週だけの一皿。<br>ジェラテリア・ニコリータ。</span>
+          <span class="en">Yokohama farm-to-cone gelato, one week at a time.<br>Gelateria Nicolita.</span>
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4><span class="jp">場所</span><span class="en">Find us</span></h4>
+        <p>
+          <span class="jp">〒224-0001<br>横浜市都筑区中川7-2-3 102<br>センター北駅 徒歩6分</span>
+          <span class="en">7-2-3-102 Nakagawa,<br>Tsuzuki-ku, Yokohama 224-0001<br>6 min from Center-Kita stn.</span>
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4><span class="jp">営業 / 連絡</span><span class="en">Hours / Contact</span></h4>
+        <p>
+          <span class="jp">金・土・日　12:00 – 17:00<br>月〜木 定休</span>
+          <span class="en">Fri · Sat · Sun &nbsp; 12 – 17<br>Closed Mon – Thu</span>
+        </p>
+        <p style="margin-top:10px;">
+          <a href="tel:+81455117359">045-511-7359</a><br>
+          <a href="https://www.instagram.com/nicolita_gelato/" target="_blank" rel="noopener">@nicolita_gelato</a>
+        </p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Gelateria Nicolita.&nbsp;&nbsp;<span class="jp">All rights reserved.</span><span class="en">All rights reserved.</span></span>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-set-lang="jp" aria-pressed="true">JP</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // language toggle
+  (function () {
+    const html = document.documentElement;
+    const btns = document.querySelectorAll('[data-set-lang]');
+    function setLang(l) {
+      html.setAttribute('data-lang', l);
+      html.setAttribute('lang', l === 'jp' ? 'ja' : 'en');
+      btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.setLang === l ? 'true' : 'false'));
+      try { localStorage.setItem('nicolita-lang', l); } catch (e) {}
+    }
+    btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+    try {
+      const stored = localStorage.getItem('nicolita-lang');
+      if (stored === 'jp' || stored === 'en') setLang(stored);
+    } catch (e) {}
+  })();
+
+  // nav border on scroll
+  (function () {
+    const nav = document.getElementById('nav');
+    function onScroll() {
+      if (window.scrollY > 8) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // flavors carousel
+  (function () {
+    const root = document.querySelector('[data-carousel]');
+    if (!root) return;
+    const track = root.querySelector('[data-track]');
+    const prev = root.querySelector('[data-prev]');
+    const next = root.querySelector('[data-next]');
+    const dotsWrap = root.querySelector('.carousel-dots');
+    const currentEl = root.querySelector('[data-current]');
+    const totalEl = root.querySelector('[data-total]');
+    const cards = Array.from(track.querySelectorAll('.flavor'));
+    const total = cards.length;
+    if (totalEl) totalEl.textContent = String(total).padStart(2, '0');
+
+    function perView() {
+      const w = window.innerWidth;
+      if (w <= 560) return 1;
+      if (w <= 880) return 2;
+      return 3;
+    }
+    function pages() {
+      const pv = perView();
+      return Math.max(1, total - pv + 1);
+    }
+
+    // build dots
+    function rebuildDots() {
+      dotsWrap.innerHTML = '';
+      const n = pages();
+      for (let i = 0; i < n; i++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Go to flavor ' + (i + 1));
+        b.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(b);
+      }
+    }
+    function activeIndex() {
+      const card = cards[0];
+      if (!card) return 0;
+      const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+      return Math.round(track.scrollLeft / step);
+    }
+    function update() {
+      const i = Math.min(activeIndex(), pages() - 1);
+      Array.from(dotsWrap.children).forEach((d, idx) =>
+        d.setAttribute('aria-current', idx === i ? 'true' : 'false')
+      );
+      if (currentEl) currentEl.textContent = String(i + 1).padStart(2, '0');
+      prev.disabled = i <= 0;
+      next.disabled = i >= pages() - 1;
+    }
+    function goTo(i) {
+      const card = cards[0];
+      const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+      track.scrollTo({ left: step * i, behavior: 'smooth' });
+    }
+    prev.addEventListener('click', () => goTo(Math.max(0, activeIndex() - 1)));
+    next.addEventListener('click', () => goTo(Math.min(pages() - 1, activeIndex() + 1)));
+    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    window.addEventListener('resize', () => { rebuildDots(); update(); });
+
+    rebuildDots();
+    update();
+  })();
+</script>
+</body>
+</html>
